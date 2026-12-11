@@ -42,7 +42,7 @@ ls
 tar -xvf %name-%version.tgz
 %install
 
-if [ -f out/target/product/@DEVICE@/system/lib64/libaudioflingerglue.so ]; then
+if [ -f %name-%version/out/target/product/@DEVICE@/system/lib64/libaudioflingerglue.so ]; then
 DROIDLIB=lib64
 else
 DROIDLIB=lib
