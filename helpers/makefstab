@@ -76,6 +76,9 @@ for my $file (@files) {
 
     if (basename($file) =~ /.rc$/ ) {    # mount commands from rc files
       next unless /^\s*mount\s+/;
+      # Leave this bind to Android init to avoid a systemd ordering cycle.
+      next if $file =~ m{(?:^|/)system/etc/init/hw/init(?:\.zygote[^/]*)?\.rc$} &&
+              m{^\s*mount\s+none\s+/linkerconfig/bootstrap\s+/linkerconfig\s+bind\s+rec\s*$};
       my $tmpopts;
       ($cmd, $type, $src, $mnt_point, $tmpopts) = split(" ", $_, 5);
       $tmpopts ||= ""; # hush in case there are no options
